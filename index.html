@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冬休み5教科チャレンジ</title>
+<meta name="claude:search" content="中学1年生向けの冬休み学習アプリ。国語・数学・英語・理科・社会の選択式問題を毎日解き、ログインポイント、連続記録、苦手分析、ミニゲーム、推定順位で学習を続けられる。フクロウのキャラクターが応援する、ドリル・学習ゲーム風のWebアプリ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7ff,#0e1430);--card:light-dark(#fff,#18204a);--ink:light-dark(#151a33,#eef1ff);--mute:light-dark(#5a6285,#a9b1d8);--line:light-dark(#dfe4f5,#2b356b);--blue:#2148c9;--blue2:light-dark(#e3eaff,#223076);--acc:#ff6a3d;--ok:#16a06a;--ng:#e0435a;--gold:#f2b705;--r:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "游ゴシック体",YuGothic,"Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:500;overflow-x:clip}
+h1,h2,h3,.num,.rf{font-family:"M PLUS Rounded 1c","游ゴシック体",YuGothic,"Yu Gothic",sans-serif;font-weight:800;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:8px 16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.main{max-width:1100px;margin:0 auto;padding:0 16px 96px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;border:1px solid var(--line)}
+.mute{color:var(--mute);font-size:14px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff}
+header .in{max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:22px;flex:1}
+header small{display:block;font:500 12px/1.4 "游ゴシック体",YuGothic,sans-serif;opacity:.85}
+.pt{background:#fff;color:var(--blue);border-radius:99px;padding:6px 14px;font:800 18px "M PLUS Rounded 1c",sans-serif;white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);border-top:1px solid #ffffff33}
+nav .in{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;padding:0 8px}
+nav button{background:none;border:0;color:#ffffffcc;border-radius:0;border-bottom:4px solid transparent;padding:8px 14px;white-space:nowrap;font-weight:700}
+nav button.on{color:#fff;border-bottom-color:var(--acc)}
+</style>
+<header><div class="in">
+  <h1>冬休み5教科チャレンジ<small>國學院大學久我山中学校 中1・一般クラスの学習範囲に合わせた冬休み用ドリル（非公式）</small></h1>
+  <span class="pt" id="hdrPt">0 pt</span>
+</div></header>
+<nav><div class="in" id="tabs">
+  <button data-v="home" class="on">ホーム</button><button data-v="study">学習</button><button data-v="ana">分析</button><button data-v="game">ゲーム</button><button data-v="set">設定</button>
+</div></nav>
+
+<div class="main">
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.coach{background:linear-gradient(160deg,var(--blue) 0%,#3b63e6 100%);color:#fff;border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:flex-end;min-height:250px;position:relative;overflow:hidden}
+.coach svg.owl{width:150px;flex:none}
+.bub{background:#fff;color:#151a33;border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:16px;position:relative;margin-bottom:60px;box-shadow:0 6px 0 #0002}
+.bub b{color:var(--acc)}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.stat .num{font-size:30px;color:var(--blue)}
+:root[data-theme=dark] .stat .num{color:#8fa8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat .num{color:#8fa8ff}}
+.stat .l{font-size:13px;color:var(--mute)}
+.go{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.big{background:var(--acc);color:#fff;border:0;font:800 19px "M PLUS Rounded 1c",sans-serif;padding:14px 22px;box-shadow:0 5px 0 #c4441f;flex:1 1 200px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #c4441f}
+.sub{background:var(--blue2);border:0;font-weight:700;flex:1 1 160px}
+.rank{display:flex;align-items:center;gap:14px}
+.rank .num{font-size:40px;color:var(--acc)}
+.meter{height:12px;background:var(--blue2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .6s}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:760px){.row2{grid-template-columns:minmax(0,1fr)}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.cal div{aspect-ratio:1;border-radius:10px;background:var(--blue2);display:grid;place-items:center;font-size:12px;position:relative}
+.cal div.done{background:var(--gold);color:#3a2b00;font-weight:800}
+.cal div.goal::after{content:"★";position:absolute;top:-2px;right:2px;font-size:11px;color:var(--acc)}
+.cal div.today{outline:3px solid var(--acc)}
+.cal div.fut{opacity:.45}
+.bal div.r{display:grid;grid-template-columns:3.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+.bal .bar{height:14px;background:var(--blue2);border-radius:99px;overflow:hidden}
+.bal .bar i{display:block;height:100%;border-radius:99px}
+h2{font-size:22px;margin:26px 0 10px}
+h3{font-size:17px;margin-bottom:6px}
+</style>
+<section id="v-home">
+  <div class="hero">
+    <div class="coach">
+      <svg class="snow" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff"><circle cx="30" cy="30" r="3"/><circle cx="120" cy="60" r="2"/><circle cx="340" cy="40" r="3"/><circle cx="260" cy="20" r="2"/><circle cx="380" cy="120" r="2"/><circle cx="200" cy="80" r="2.5"/><circle cx="60" cy="110" r="2"/><circle cx="300" cy="90" r="1.8"/></g></svg>
+      <div id="owlHome"></div>
+      <div class="bub" id="bubHome">こんにちは！フクロウのクーガだよ。いっしょに冬休みをがんばろう！</div>
+    </div>
+    <div>
+      <div class="stats">
+        <div class="stat"><div class="l">今日のポイント</div><div class="num" id="sToday">0</div></div>
+        <div class="stat"><div class="l">連続学習</div><div class="num" id="sStreak">0日</div></div>
+        <div class="stat"><div class="l">今日の問題</div><div class="num" id="sDone">0/20</div></div>
+      </div>
+      <div class="meter" style="margin-top:10px"><i id="mToday" style="width:0"></i></div>
+      <p class="mute" id="missionTxt" style="margin:6px 0 0">今日のミッション：20問 または 30分</p>
+      <div class="go">
+        <button class="big" id="bDaily">今日の10問をはじめる</button>
+        <button class="sub" id="bWeak">苦手克服 5問</button>
+        <button class="sub" id="bReview">まちがい直し</button>
+      </div>
+      <div class="card rank" style="margin-top:12px">
+        <div><div class="mute">推定ランク（学年）</div><div class="num" id="rankNum">―</div></div>
+        <div style="flex:1"><div id="rankMsg" style="font-size:14px">10問以上解くと推定ランクが出ます</div><div class="mute" style="font-size:12px;margin-top:4px">アプリ内の正答率・学習量・継続日数から出す目安で、実際の学校の順位ではありません。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="row2">
+    <div class="card"><h3>冬休みスタンプカレンダー</h3><div class="mute">金＝学習した日／★＝ミッション達成</div><div class="cal" id="cal"></div></div>
+    <div class="card bal"><h3>5教科バランス（解いた問題数）</h3><div class="mute" id="focusLbl">強化科目：なし（全教科同じ割合）</div><div id="balance"></div></div>
+  </div>
+</section>
+
+<style>
+.subj{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.subj{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.subj button{padding:16px 10px;text-align:left;border-width:0;color:#fff;font-weight:800;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.subj button span{font:500 12px "游ゴシック体",YuGothic,sans-serif;opacity:.92}
+.units{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.units button{font-size:14px;padding:6px 12px;min-height:40px}
+</style>
+<section id="v-study" class="hide">
+  <h2>教科・単元をえらんで学習</h2>
+  <div class="subj" id="subjBtns"></div>
+  <div class="card" style="margin-top:14px"><h3 id="unitTitle">単元をえらぶ</h3><div class="mute">教科を押すとその教科の10問、単元を押すとその単元の問題を出します。</div><div class="units" id="unitBtns"></div></div>
+</section>
+
+<style>
+.qwrap{max-width:820px;margin:16px auto 0}
+.qtop{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.qtop .meter{flex:1}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff}
+.qtext{font-size:19px;font-weight:700;margin:12px 0;line-height:1.7}
+.fig{display:flex;justify-content:center;margin:8px 0 14px}
+.fig svg{max-width:100%;height:auto;color:var(--ink)}
+.chs{display:grid;gap:10px}
+.chs button{text-align:left;font-size:17px;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.chs button b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue2);display:grid;place-items:center;font-size:14px}
+.chs button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.chs button.ng{border-color:var(--ng);background:color-mix(in srgb,var(--ng) 14%,var(--card))}
+.fb{margin-top:14px;display:flex;gap:12px;align-items:flex-start}
+.fb svg{width:70px;flex:none}
+.fb .card{flex:1}
+.fb h3{font-size:20px}
+.res{text-align:center}
+.res .num{font-size:56px;color:var(--acc)}
+.passage{background:var(--blue2);border-radius:12px;padding:12px 16px;font-size:16px;line-height:1.9;margin-bottom:10px}
+</style>
+<section id="v-quiz" class="hide"><div class="qwrap" id="quiz"></div></section>
+
+<style>
+.anaTop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.anaTop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ut{width:100%;border-collapse:collapse;font-size:14px}
+.ut th,.ut td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.flag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;margin:1px;font-weight:700}
+.f-weak{background:#ffe1e6;color:#a3122c}.f-good{background:#d8f5e8;color:#0b6b45}.f-slow{background:#fff1c9;color:#7a5500}.f-rush{background:#e6e1ff;color:#3d2a9e}
+.ins li{margin:6px 0}
+.ai{white-space:pre-wrap}
+</style>
+<section id="v-ana" class="hide">
+  <h2 id="anaTitle">学習の分析</h2>
+  <div class="anaTop" id="anaTop"></div>
+  <div class="row2">
+    <div class="card"><h3>見えてきた傾向</h3><ul class="ins" id="insights"></ul><button class="big" id="bWeak2" style="margin-top:8px">苦手克服問題をとく</button></div>
+    <div class="card"><h3>AIコーチの分析</h3><p class="mute" style="margin-top:0">解答記録（正誤・時間・単元）をAIが読み、傾向と冬休みの作戦を出します。</p><button class="sub" id="bAI">AIに分析してもらう</button><div id="aiOut" style="margin-top:12px"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>単元別の成績</h3><div style="overflow-x:auto"><table class="ut stack" id="unitTbl"></table></div></div>
+</section>
+
+<style>
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.games{grid-template-columns:minmax(0,1fr)}}
+.gbox{min-height:260px}
+.gq{font:800 42px "M PLUS Rounded 1c",sans-serif;text-align:center;margin:16px 0}
+.gch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gch button{font:800 22px "M PLUS Rounded 1c",sans-serif;min-height:60px}
+.wm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wm button{min-height:52px;font-weight:700}
+.wm button.sel{border-color:var(--blue);background:var(--blue2)}
+.wm button.gone{visibility:hidden}
+</style>
+<section id="v-game" class="hide">
+  <h2>ミニゲーム</h2>
+  <p class="mute" style="margin-top:-4px">1回あそぶと+5pt（1日3回まで）。計算ラッシュは学校の計算力テスト、英単語マッチは文法・単語テストの準備にも。</p>
+  <div class="games">
+    <div class="card gbox" id="g1"></div>
+    <div class="card gbox" id="g2"></div>
+  </div>
+</section>
+
+<style>
+.set label{display:flex;gap:10px;align-items:center;margin:8px 0}
+.set input[type=checkbox]{width:22px;height:22px}
+.set input[type=number],.set input[type=text],.set select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:8em}
+.set input[type=range]{width:220px;max-width:100%}
+.danger{color:var(--ng);border-color:var(--ng)}
+#modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:20;padding:16px}
+#modal .card{max-width:420px;width:100%;text-align:center}
+#modal .num{font-size:48px;color:var(--acc)}
+</style>
+<section id="v-set" class="hide set">
+  <h2>設定</h2>
+  <div class="row2" style="margin-top:0">
+    <div class="card">
+      <h3>強化したい科目</h3>
+      <p class="mute" style="margin-top:0">選んだ科目は「今日の10問」に出る割合が増えます。選ばなければ5教科を同じ割合で出します。</p>
+      <div id="focusChk"></div>
+      <label>強化の強さ <input type="range" id="boost" min="1.5" max="3" step="0.5"> <span id="boostV"></span></label>
+    </div>
+    <div class="card">
+      <h3>目標と表示</h3>
+      <label>ニックネーム <input type="text" id="nick" maxlength="10" placeholder="例：くがっこ"></label>
+      <p class="mute" style="margin:-4px 0 8px">本名ではなくニックネームにしてください。</p>
+      <label>1日の目標問題数 <select id="goal"><option>10</option><option>20</option><option>30</option><option>40</option></select></label>
+      <label>推定ランクの母数（学年の人数） <input type="number" id="classN" min="20" max="400"></label>
+      <p class="mute" style="margin:-4px 0 8px">実際の人数に合わせて変えられます。</p>
+      <button class="danger" id="bReset">記録をすべて消す</button>
+    </div>
+  </div>
+  <p class="mute">記録はこのページに保存され、同じアカウントで開けば別の端末でも続きから使えます（保存できない環境では、この端末のブラウザにだけ保存します）。</p>
+</section>
+
+</div>
+
+<div id="modal" class="hide"><div class="card" id="modalIn"></div></div>
+
+<script>
+{
+/* ========== 基本 ========== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const SUBJ={
+ jpn:{n:'国語',c:'#d9434f',t:30},
+ math:{n:'数学',c:'#2148c9',t:60},
+ eng:{n:'英語',c:'#7b3fd1',t:25},
+ sci:{n:'理科',c:'#12936b',t:35},
+ soc:{n:'社会',c:'#d98a0b',t:30}
+};
+const SK=Object.keys(SUBJ);
+
+/* ========== 図 ========== */
+const S0='stroke="currentColor" fill="none" stroke-width="2"';
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" fill="currentColor" font-size="14" ${o}>${t}</text>`;
+const F={
+ numline(p){let s=`<svg viewBox="0 0 360 80" width="360"><line x1="10" y1="40" x2="350" y2="40" ${S0} marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="currentColor"/></marker></defs>`;
+  for(let i=-4;i<=4;i++){const x=180+i*38;s+=`<line x1="${x}" y1="34" x2="${x}" y2="46" ${S0}/>`+T(x,66,i,'text-anchor="middle"')}
+  for(const [n,v] of p.pts){const x=180+v*38;s+=`<circle cx="${x}" cy="40" r="5" fill="#ff6a3d"/>`+T(x,24,n,'text-anchor="middle" font-weight="bold"')}
+  return s+'</svg>'},
+ graph(p){const c=120,u=17;let s=`<svg viewBox="0 0 240 240" width="240"><g stroke="currentColor" opacity=".18">`;
+  for(let i=-6;i<=6;i++)s+=`<line x1="${c+i*u}" y1="18" x2="${c+i*u}" y2="222"/><line x1="18" y1="${c+i*u}" x2="222" y2="${c+i*u}"/>`;
+  s+=`</g><line x1="14" y1="${c}" x2="228" y2="${c}" ${S0}/><line x1="${c}" y1="228" x2="${c}" y2="12" ${S0}/>`+T(228,c-6,'x','text-anchor="end"')+T(c+6,22,'y')+T(c-12,c+16,'O');
+  for(const k of [-4,-2,2,4]){s+=T(c+k*u,c+14,k,'text-anchor="middle" font-size="10"')+T(c-5,c-k*u+4,k,'text-anchor="end" font-size="10"')}
+  let d='';const X=x=>c+x*u,Y=y=>c-y*u;
+  if(p.t==='lin'){d=`M${X(-6)},${Y(-6*p.a)} L${X(6)},${Y(6*p.a)}`}
+  else{for(const sg of [1,-1]){let first=true;for(let x=0.9;x<=6.05;x+=0.1){const xx=sg*x,yy=p.a/xx;if(Math.abs(yy)>6.6)continue;d+=(first?'M':'L')+X(xx).toFixed(1)+','+Y(yy).toFixed(1)+' ';first=false}}}
+  s+=`<clipPath id="gc"><rect x="18" y="18" width="204" height="204"/></clipPath><path d="${d}" stroke="#ff6a3d" stroke-width="3" fill="none" clip-path="url(#gc)"/>`;
+  if(p.pt)s+=`<circle cx="${X(p.pt[0])}" cy="${Y(p.pt[1])}" r="4.5" fill="#2148c9"/>`;
+  return s+'</svg>'},
+ parallel(){return `<svg viewBox="0 0 300 190" width="300"><line x1="20" y1="50" x2="280" y2="50" ${S0}/><line x1="20" y1="140" x2="280" y2="140" ${S0}/>`+T(284,54,'ℓ')+T(284,144,'m')+
+  `<line x1="90" y1="185" x2="220" y2="5" ${S0}/><path d="M165.5,50 A22 22 0 0 0 174.6,67.8" stroke="#ff6a3d" stroke-width="2" fill="none"/>`+T(134,78,'65°','fill="#ff6a3d"')+
+  `<path d="M144.5,140 A22 22 0 0 0 135.4,122.2" stroke="#2148c9" stroke-width="2" fill="none"/>`+T(150,130,'x','font-weight="bold" fill="#2148c9" font-size="16"')+T(150,182,'ℓ // m','font-size="12"')+'</svg>'},
+ sector(){const cx=50,cy=160,r=170,a=Math.PI/3;const x2=cx+r*Math.cos(a),y2=cy-r*Math.sin(a);
+  return `<svg viewBox="0 0 240 180" width="240"><path d="M${cx},${cy} L${cx+r},${cy} A${r} ${r} 0 0 0 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="#2148c922" stroke="currentColor" stroke-width="2"/><path d="M${cx+26},${cy} A26 26 0 0 0 ${(cx+26*Math.cos(a)).toFixed(1)},${(cy-26*Math.sin(a)).toFixed(1)}" ${S0}/>`+T(cx+30,cy-12,'60°')+T(cx+80,cy+16,'6cm')+'</svg>'},
+ perp(){return `<svg viewBox="0 0 280 200" width="280"><line x1="60" y1="100" x2="220" y2="100" ${S0}/><circle cx="60" cy="100" r="4" fill="currentColor"/><circle cx="220" cy="100" r="4" fill="currentColor"/>`+T(44,118,'A')+T(226,118,'B')+
+  `<g stroke="#2148c9" fill="none" stroke-width="1.5" opacity=".75"><path d="M130.7,29.3 A100 100 0 0 1 130.7,170.7"/><path d="M149.3,29.3 A100 100 0 0 0 149.3,170.7"/></g><line x1="140" y1="10" x2="140" y2="190" stroke="#ff6a3d" stroke-width="2.5"/></svg>`},
+ move(){return `<svg viewBox="0 0 300 170" width="300"><polygon points="30,140 110,140 50,60" fill="#2148c922" ${S0.replace('fill="none"','')}/>`+T(18,156,'A')+T(110,156,'B')+T(40,54,'C')+
+  `<polygon points="170,110 250,110 190,30" fill="#ff6a3d22" stroke="currentColor" stroke-width="2"/>`+T(158,126,"A'")+T(250,126,"B'")+T(180,24,"C'")+`<g stroke="#ff6a3d" stroke-width="1.5" stroke-dasharray="4 3"><line x1="30" y1="140" x2="170" y2="110"/><line x1="110" y1="140" x2="250" y2="110"/><line x1="50" y1="60" x2="190" y2="30"/></g></svg>`},
+ cube(){const P={A:[40,80],B:[140,80],C:[180,40],D:[80,40],E:[40,180],F:[140,180],G:[180,140],H:[80,140]};
+  const L=(a,b,h)=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="currentColor" stroke-width="2" ${h?'stroke-dasharray="5 4" opacity=".6"':''}/>`;
+  let s='<svg viewBox="0 0 220 200" width="220">'+L('A','B')+L('B','C')+L('C','D')+L('D','A')+L('E','F')+L('F','G')+L('G','H',1)+L('H','E',1)+L('A','E')+L('B','F')+L('C','G')+L('D','H',1);
+  const off={A:[-14,-4],B:[6,-6],C:[6,-4],D:[-14,-4],E:[-14,14],F:[6,14],G:[6,12],H:[6,-6]};
+  for(const k in P)s+=T(P[k][0]+off[k][0],P[k][1]+off[k][1],k,'font-weight="bold"');return s+'</svg>'},
+ rot(){return `<svg viewBox="0 0 220 200" width="220"><line x1="70" y1="10" x2="70" y2="190" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 4 2 4"/>`+T(56,24,'ℓ')+`<rect x="70" y="50" width="70" height="110" fill="#2148c922" stroke="currentColor" stroke-width="2"/>`+T(92,176,'3cm')+T(146,110,'5cm')+'</svg>'},
+ cone(){return `<svg viewBox="0 0 260 220" width="260"><path d="M130,30 L34.7,85 A110 110 0 0 0 225.3,85 Z" fill="#2148c922" stroke="currentColor" stroke-width="2"/>`+T(56,52,'6cm')+`<circle cx="130" cy="177" r="36.7" fill="#ff6a3d22" stroke="currentColor" stroke-width="2"/>`+T(172,200,'半径2cm','font-size="12"')+T(125,66,'?','fill="#ff6a3d" font-weight="bold" font-size="16"')+'</svg>'},
+ clock(p){let s=`<svg viewBox="0 0 160 160" width="160"><circle cx="80" cy="80" r="70" fill="#fff" stroke="#151a33" stroke-width="4"/>`;
+  for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=`<text x="${80+56*Math.sin(a)}" y="${85-56*Math.cos(a)}" text-anchor="middle" font-size="13" fill="#151a33">${i}</text>`}
+  const ha=(p.h%12+p.m/60)*Math.PI/6,ma=p.m*Math.PI/30;
+  return s+`<line x1="80" y1="80" x2="${80+32*Math.sin(ha)}" y2="${80-32*Math.cos(ha)}" stroke="#151a33" stroke-width="6" stroke-linecap="round"/><line x1="80" y1="80" x2="${80+50*Math.sin(ma)}" y2="${80-50*Math.cos(ma)}" stroke="#ff6a3d" stroke-width="3.5" stroke-linecap="round"/><circle cx="80" cy="80" r="5" fill="#151a33"/></svg>`},
+ flower(){return `<svg viewBox="0 0 260 220" width="260"><path d="M130,200 L130,150" ${S0}/><path d="M70,150 Q130,185 190,150" fill="#12936b33" stroke="currentColor" stroke-width="2"/><path d="M60,140 Q40,60 95,70 Q110,110 120,150Z M200,140 Q220,60 165,70 Q150,110 140,150Z" fill="#ff6a3d33" stroke="currentColor" stroke-width="2"/>
+  <path d="M120,150 Q112,120 124,100 L124,60 L136,60 L136,100 Q148,120 140,150Z" fill="#2148c933" stroke="currentColor" stroke-width="2"/><ellipse cx="130" cy="56" rx="10" ry="5" fill="#f2b705" stroke="currentColor"/>
+  <line x1="108" y1="148" x2="100" y2="80" ${S0}/><ellipse cx="100" cy="74" rx="5" ry="9" fill="#f2b705" stroke="currentColor"/><line x1="152" y1="148" x2="160" y2="80" ${S0}/><ellipse cx="160" cy="74" rx="5" ry="9" fill="#f2b705" stroke="currentColor"/><ellipse cx="130" cy="135" rx="4" ry="5" fill="currentColor"/>
+  <g font-weight="bold" font-size="15" fill="#d9434f"><text x="128" y="30">A</text><line x1="134" y1="34" x2="131" y2="50" stroke="#d9434f"/><text x="72" y="60">B</text><line x1="82" y1="62" x2="95" y2="70" stroke="#d9434f"/><text x="20" y="110">C</text><line x1="32" y1="106" x2="55" y2="110" stroke="#d9434f"/><text x="208" y="178">D</text><line x1="206" y1="172" x2="186" y2="158" stroke="#d9434f"/><text x="170" y="138">E</text><line x1="168" y1="134" x2="136" y2="135" stroke="#d9434f"/></g></svg>`},
+ water(){return `<svg viewBox="0 0 300 180" width="300"><rect x="20" y="60" width="50" height="90" rx="6" fill="#2148c911" stroke="currentColor" stroke-width="2"/>`+T(22,54,'発生装置','font-size="12"')+
+  `<path d="M45,60 L45,40 L150,40 L150,130 L190,130" ${S0}/><path d="M130,90 L130,170 L270,170 L270,90" ${S0}/><rect x="132" y="110" width="136" height="58" fill="#2148c933"/><rect x="190" y="40" width="30" height="110" rx="10" fill="#2148c933" stroke="currentColor" stroke-width="2"/>`+T(226,60,'試験管','font-size="12"')+'</svg>'},
+ heat(){return `<svg viewBox="0 0 300 200" width="300"><line x1="40" y1="180" x2="290" y2="180" ${S0}/><line x1="40" y1="180" x2="40" y2="10" ${S0}/>`+T(250,196,'時間','font-size="12"')+T(4,20,'温度','font-size="12"')+
+  `<line x1="36" y1="140" x2="44" y2="140" ${S0}/>`+T(14,144,'0℃','font-size="11"')+`<line x1="36" y1="50" x2="44" y2="50" ${S0}/>`+T(4,54,'100℃','font-size="11"')+
+  `<polyline points="40,170 70,140 120,140 180,50 260,50 280,30" stroke="#ff6a3d" stroke-width="3" fill="none"/>`+T(88,132,'A','font-weight="bold"')+T(214,42,'B','font-weight="bold"')+'</svg>'},
+ lens(){return `<svg viewBox="0 0 340 150" width="340"><line x1="10" y1="80" x2="330" y2="80" stroke="currentColor" stroke-width="1.2"/><ellipse cx="170" cy="80" rx="10" ry="62" fill="#2148c933" stroke="currentColor" stroke-width="2"/>`+
+  [110,230,50,290].map((x,i)=>`<circle cx="${x}" cy="80" r="3" fill="currentColor"/>`+T(x-5,98,i<2?'F':'2F','font-size="12"')).join('')+
+  `<line x1="50" y1="80" x2="50" y2="40" stroke="#ff6a3d" stroke-width="3"/><path d="M44,48 L50,38 L56,48" fill="#ff6a3d"/>`+T(18,34,'物体','font-size="12"')+'</svg>'},
+ spring(){let s=`<svg viewBox="0 0 280 210" width="280"><g stroke="currentColor" opacity=".15">`;for(let i=0;i<=8;i++)s+=`<line x1="${40+i*28}" y1="20" x2="${40+i*28}" y2="180"/>`;for(let j=0;j<=8;j++)s+=`<line x1="40" y1="${180-j*20}" x2="264" y2="${180-j*20}"/>`;
+  s+=`</g><line x1="40" y1="180" x2="270" y2="180" ${S0}/><line x1="40" y1="180" x2="40" y2="14" ${S0}/>`;for(let i=0;i<=8;i+=2)s+=T(40+i*28,196,i,'text-anchor="middle" font-size="11"');for(let j=0;j<=8;j+=2)s+=T(30,184-j*20,j*2,'text-anchor="end" font-size="11"');
+  return s+`<line x1="40" y1="180" x2="264" y2="20" stroke="#ff6a3d" stroke-width="3"/>`+T(200,208,'力の大きさ（N）','font-size="11"')+T(44,12,'ばねののび（cm）','font-size="11"')+'</svg>'},
+ quake(){let s=`<svg viewBox="0 0 300 220" width="300"><g stroke="currentColor" opacity=".15">`;for(let i=0;i<=6;i++)s+=`<line x1="${40+i*40}" y1="20" x2="${40+i*40}" y2="180"/>`;for(let j=0;j<=4;j++)s+=`<line x1="40" y1="${180-j*40}" x2="280" y2="${180-j*40}"/>`;
+  s+=`</g><line x1="40" y1="180" x2="285" y2="180" ${S0}/><line x1="40" y1="180" x2="40" y2="14" ${S0}/>`;for(let i=0;i<=6;i++)s+=T(40+i*40,196,i*5,'text-anchor="middle" font-size="11"');for(let j=0;j<=4;j++)s+=T(32,184-j*40,j*40,'text-anchor="end" font-size="11"');
+  return s+`<line x1="40" y1="180" x2="200" y2="20" stroke="#2148c9" stroke-width="3"/><line x1="40" y1="180" x2="280" y2="60" stroke="#ff6a3d" stroke-width="3"/>`+T(176,40,'P波','fill="#2148c9" font-weight="bold"')+T(236,100,'S波','fill="#ff6a3d" font-weight="bold"')+T(214,214,'地震発生からの時間（秒）','font-size="11"')+T(44,12,'震源からの距離（km）','font-size="11"')+'</svg>'},
+ world(p={}){const X=l=>l+180,Y=a=>90-a;const poly=pts=>pts.map(([l,a])=>X(l)+','+Y(a)).join(' ');
+  const C={eu:[[-10,36],[-9,43],[-5,48],[5,58],[10,63],[25,71],[70,73],[110,77],[140,72],[180,68],[170,60],[155,58],[140,48],[130,42],[122,30],[110,20],[105,10],[100,2],[95,15],[80,8],[72,20],[57,25],[50,12],[43,13],[35,30],[28,37],[15,40]],
+   af:[[-17,21],[-5,36],[10,37],[32,31],[43,12],[51,12],[40,-15],[35,-25],[20,-35],[12,-17],[9,4],[-8,5],[-17,14]],
+   na:[[-165,65],[-140,70],[-95,72],[-75,62],[-55,50],[-80,25],[-97,18],[-83,9],[-105,22],[-125,40],[-130,55]],
+   sa:[[-80,10],[-60,8],[-35,-7],[-40,-22],[-58,-38],[-70,-55],[-75,-40],[-70,-18],[-81,-5]],
+   au:[[114,-22],[130,-12],[142,-11],[153,-25],[150,-37],[140,-38],[130,-32],[115,-34]],
+   an:[[-180,-75],[-120,-72],[-60,-65],[0,-70],[60,-67],[120,-66],[180,-75],[180,-90],[-180,-90]],
+   gr:[[-55,60],[-20,70],[-25,82],[-60,80]],
+   jp:[[130,31],[135,34],[140,35],[141,41],[145,44],[142,45],[140,40],[136,36],[131,34]]};
+  let s=`<svg viewBox="0 0 360 180" width="460" style="background:#cfe3ff;border-radius:10px"><g stroke="#2148c9" stroke-width=".4" opacity=".35">`;
+  for(let l=-150;l<=150;l+=30)s+=`<line x1="${X(l)}" y1="0" x2="${X(l)}" y2="180"/>`;for(let a=-60;a<=60;a+=30)s+=`<line x1="0" y1="${Y(a)}" x2="360" y2="${Y(a)}"/>`;
+  s+=`</g><line x1="0" y1="90" x2="360" y2="90" stroke="#d9434f" stroke-width=".8" stroke-dasharray="3 2"/><line x1="180" y1="0" x2="180" y2="180" stroke="#d9434f" stroke-width=".6" stroke-dasharray="3 2"/>`;
+  for(const k in C)s+=`<polygon points="${poly(C[k])}" fill="#e9dcb8" stroke="#7a6a45" stroke-width=".6"/>`;
+  const lab={eu:[90,50],af:[20,8],na:[-100,48],sa:[-60,-18],au:[134,-26],an:[0,-80]};const L=p.labels||{};
+  for(const k in L)s+=`<circle cx="${X(lab[k][0])}" cy="${Y(lab[k][1])}" r="8" fill="#fff" stroke="#151a33"/><text x="${X(lab[k][0])}" y="${Y(lab[k][1])+4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#151a33">${L[k]}</text>`;
+  const oc={pa:[-145,-5],at:[-35,20],in:[75,-25]};const O=p.oceans||{};
+  for(const k in O)s+=`<text x="${X(oc[k][0])}" y="${Y(oc[k][1])}" text-anchor="middle" font-size="12" font-weight="bold" fill="#2148c9">${O[k]}</text>`;
+  if(p.pt)s+=`<circle cx="${X(p.pt[0])}" cy="${Y(p.pt[1])}" r="4" fill="#ff6a3d" stroke="#fff"/><text x="${X(p.pt[0])+6}" y="${Y(p.pt[1])-4}" font-size="11" font-weight="bold" fill="#d9434f">P</text>`;
+  s+=`<text x="4" y="87" font-size="7" fill="#d9434f">赤道</text><text x="182" y="8" font-size="7" fill="#d9434f">本初子午線</text>`;
+  return s+'</svg>'},
+ climate(p){const W=300,H=200,x0=40,y0=170;let s=`<svg viewBox="0 0 ${W+70} ${H+20}" width="370">`;
+  s+=`<line x1="${x0}" y1="${y0}" x2="${x0+264}" y2="${y0}" ${S0}/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="20" ${S0}/><line x1="${x0+264}" y1="${y0}" x2="${x0+264}" y2="20" ${S0}/>`;
+  for(let t=-10;t<=30;t+=10){const y=y0-(t+20)*150/60;s+=T(x0-6,y+4,t,'text-anchor="end" font-size="10"')}
+  for(let r=0;r<=400;r+=100){const y=y0-r*150/500;s+=T(x0+270,y+4,r,'font-size="10"')}
+  p.r.forEach((v,i)=>{const h=v*150/500;s+=`<rect x="${x0+4+i*22}" y="${y0-h}" width="14" height="${h}" fill="#2148c9" opacity=".75"/>`+T(x0+11+i*22,y0+14,i+1,'text-anchor="middle" font-size="9"')});
+  s+=`<polyline points="${p.t.map((v,i)=>(x0+11+i*22)+','+(y0-(v+20)*150/60).toFixed(1)).join(' ')}" stroke="#ff6a3d" stroke-width="3" fill="none"/>`;
+  return s+T(x0-30,14,'気温(℃)','font-size="10"')+T(x0+240,14,'降水量(mm)','font-size="10"')+'</svg>'},
+ timeline(){const it=['縄文','弥生','古墳','飛鳥','奈良','平安','鎌倉'];return `<svg viewBox="0 0 360 70" width="360">`+it.map((t,i)=>`<rect x="${4+i*50}" y="20" width="48" height="30" rx="6" fill="${['#2148c9','#3b63e6','#5b7ef0','#d98a0b','#e0a536','#12936b','#d9434f'][i]}"/><text x="${28+i*50}" y="40" text-anchor="middle" font-size="12" fill="#fff">${i===3?'?':t}</text>`).join('')+'</svg>'}
+};
+
+/* ========== 問題バンク（c[0]が正解。表示時に並べ替え） ========== */
+const Q=[];let qn=0;
+const add=(s,u,d,list)=>list.forEach(x=>Q.push({id:s+(++qn),s,u,d,q:x[0],c:x[1],e:x[2],f:x[3],p:x[4]}));
+
+/* 数学（中1：先取り授業をふまえ、計算・方程式・比例反比例・図形を中心に） */
+add('math','正負の数',1,[
+ ['数直線上の点Aが表す数はどれ？',['-2.5','-1.5','2.5','-3.5'],'0より左に2目もりと半分なので -2.5。',['numline',{pts:[['A',-2.5],['B',1.5]]}]],
+ ['数直線上の2点A・Bの間の距離はどれ？',['4','1','3','2.5'],'1.5-(-2.5)=4。距離は大きい方から小さい方をひく。',['numline',{pts:[['A',-2.5],['B',1.5]]}]],
+ ['-3² の値はどれ？',['-9','9','-6','6'],'2乗するのは3だけ。-(3×3)=-9。(-3)²=9とのちがいに注意。'],
+ ['(-2)³ の値はどれ？',['-8','8','-6','6'],'(-2)×(-2)×(-2)=-8。負の数を奇数回かけると負。'],
+ ['絶対値が3より小さい整数は何個ある？',['5個','6個','7個','3個'],'-2,-1,0,1,2 の5個。3はふくまない。'],
+ ['-12 ÷ (-4) × (-2) の値はどれ？',['-6','6','-1.5','24'],'左から順に。(-12)÷(-4)=3、3×(-2)=-6。']
+]);
+add('math','文字と式',1,[
+ ['x=-3のとき、2x² の値はどれ？',['18','-18','36','12'],'2×(-3)²=2×9=18。'],
+ ['1個a円のパン3個と、1本b円のジュース2本の代金を表す式は？',['(3a+2b)円','5ab円','3a×2b円','6ab円'],'パン3a円＋ジュース2b円。'],
+ ['3(x-2)-2(x-5) を計算すると？',['x+4','x-16','5x+4','x-4'],'3x-6-2x+10=x+4。-2×(-5)=+10に注意。'],
+ ['「ある数xの3倍から5をひいた数は、xの2倍より7大きい」を式にすると？',['3x-5=2x+7','3x-5=2x-7','3(x-5)=2x+7','3x+5=2x+7'],'「より7大きい」は+7。']
+]);
+add('math','一次方程式',2,[
+ ['鉛筆を1人4本ずつ配ると6本余り、5本ずつ配ると3本足りない。人数は？',['9人','8人','10人','6人'],'4x+6=5x-3 → x=9。鉛筆は42本。'],
+ ['比例式 x:6=4:3 のxの値は？',['8','4.5','2','12'],'外側の積＝内側の積。3x=24 → x=8。'],
+ ['方程式 0.3x-1.2=0.1x+0.4 の解は？',['x=8','x=4','x=-8','x=0.8'],'両辺を10倍：3x-12=x+4 → 2x=16 → x=8。'],
+ ['分速60mで歩く弟の10分後に、兄が分速180mで追いかけた。兄は出発してから何分で追いつく？',['5分','10分','15分','3分'],'弟の先行600m。差は分速120m → 600÷120=5分。']
+]);
+add('math','比例・反比例',2,[
+ ['このグラフの式はどれ？（点(3,2)を通る直線）',['y=2/3 x','y=3/2 x','y=2x','y=-2/3 x'],'y=axに(3,2)を代入 → a=2/3。',['graph',{t:'lin',a:2/3,pt:[3,2]}]],
+ ['このグラフの式はどれ？（点(2,3)を通る双曲線）',['y=6/x','y=x/6','y=6x','y=-6/x'],'xy=2×3=6 → y=6/x。',['graph',{t:'inv',a:6,pt:[2,3]}]],
+ ['yはxに反比例し、x=4のときy=-3。x=-6のときのyは？',['2','-2','8','-0.5'],'a=xy=-12。y=-12÷(-6)=2。'],
+ ['y=-2x のグラフはどれの説明？',['原点を通り右下がりの直線','原点を通り右上がりの直線','原点を通らない直線','双曲線'],'比例定数が負 → 右下がり。'],
+ ['このグラフの式はどれ？',['y=-1/2 x','y=1/2 x','y=-2x','y=2x'],'(4,-2)を通るので a=-2÷4=-1/2。',['graph',{t:'lin',a:-1/2,pt:[4,-2]}]]
+]);
+add('math','平面図形',2,[
+ ['ℓ//mのとき、∠xの大きさは？',['65°','115°','25°','130°'],'平行線の錯角は等しい。',['parallel']],
+ ['半径6cm、中心角60°のおうぎ形の弧の長さは？',['2π cm','6π cm','π cm','12π cm'],'2π×6×60/360=2π。',['sector']],
+ ['半径6cm、中心角60°のおうぎ形の面積は？',['6π cm²','12π cm²','3π cm²','36π cm²'],'π×6²×60/360=6π。',['sector']],
+ ['この作図（A・Bから同じ半径の円をかき、交点を結ぶ）で引いた直線は？',['線分ABの垂直二等分線','∠Aの二等分線','点Aを通る垂線','ABに平行な直線'],'2点から等しい距離にある点の集まり＝垂直二等分線。',['perp']],
+ ['△ABCを△A\'B\'C\'に重ねる移動はどれ？',['平行移動','回転移動','対称移動','拡大'],'対応する点を結ぶ線分がすべて平行で長さが等しい。',['move']],
+ ['半径5cmの円の周の長さは？',['10π cm','25π cm','5π cm','20π cm'],'2πr=10π。']
+]);
+add('math','空間図形',3,[
+ ['立方体で、辺ABとねじれの位置にある辺は？',['辺CG','辺DC','辺EF','辺AE'],'平行でも交わりもしない辺。DC・EFは平行、AEは交わる。',['cube']],
+ ['長方形を直線ℓを軸に1回転させてできる立体は？',['円柱','円錐','球','三角柱'],'ℓに接する長方形を回すと円柱。',['rot']],
+ ['上の図を1回転させた立体（底面の半径3cm・高さ5cm）の体積は？',['45π cm³','15π cm³','30π cm³','75π cm³'],'π×3²×5=45π。',['rot']],
+ ['底面の半径3cm、高さ4cmの円錐の体積は？',['12π cm³','36π cm³','4π cm³','48π cm³'],'1/3×π×9×4=12π。1/3を忘れずに。'],
+ ['円錐の展開図で、母線6cm・底面の半径2cmのとき、側面のおうぎ形の中心角は？',['120°','60°','90°','180°'],'360×(2/6)=120°。',['cone']],
+ ['面がすべて正三角形で、1つの頂点に4つの面が集まる正多面体は？',['正八面体','正四面体','正二十面体','正六面体'],'正四面体は3つ、正二十面体は5つ。'],
+ ['半径3cmの球の表面積は？',['36π cm²','12π cm²','9π cm²','27π cm²'],'4πr²=4×π×9=36π。']
+]);
+
+/* 英語（中1：文法基礎力テストを意識した文法・語彙） */
+add('eng','be動詞・一般動詞',1,[
+ ['( ) you a student? — Yes, I am.',['Are','Do','Is','Am'],'答えがI amなのでbe動詞の疑問文。'],
+ ['Ken and I ( ) good friends.',['are','am','is','be'],'Ken and I は複数なのでare。'],
+ ['He doesn\'t ( ) a dog.',['have','has','having','had'],'doesn\'tの後ろは原形。'],
+ ['Which do you like, cats ( ) dogs?',['or','and','but','so'],'Which ～, A or B? で「AとBどちら」。']
+]);
+add('eng','三単現',1,[
+ ['My sister ( ) tennis every Sunday.',['plays','play','playing','is play'],'主語が3人称単数・現在なのでs。'],
+ ['( ) he like music? — Yes, he does.',['Does','Do','Is','Are'],'3人称単数の一般動詞の疑問文はDoes。'],
+ ['Tom ( ) his homework after dinner.',['does','do','dos','doing'],'doの三単現はdoes。'],
+ ['She ( ) English very well.',['studies','studys','study','studyies'],'子音字＋yはyをiにかえてes。']
+]);
+add('eng','疑問詞',2,[
+ ['( ) is that girl? — She is Yumi.',['Who','What','Where','Whose'],'人をたずねるのはWho。'],
+ ['( ) bag is this? — It\'s mine.',['Whose','Who','Which','What'],'「だれの」はWhose。'],
+ ['( ) do you go to school? — By bike.',['How','What','When','Where'],'手段をたずねるのはHow。'],
+ ['( ) books do you have? — I have twenty.',['How many','How much','How old','How long'],'数はHow many＋複数形。'],
+ ['What time is it?',['It\'s seven thirty.','It\'s six thirty.','It\'s half past six.','It\'s seven fifteen.'],'短い針が7と8の間、長い針が6 → 7時30分。',['clock',{h:7,m:30}]],
+ ['(you / do / what / have) in your bag? 正しい語順は？',['What do you have','What you do have','Do you what have','What have do you'],'疑問詞＋疑問文の語順。']
+]);
+add('eng','名詞・代名詞',1,[
+ ['I have two ( ).',['boxes','boxs','box','boxies'],'x で終わる語はesをつける。'],
+ ['This is Tom. I like ( ) very much.',['him','he','his','himself'],'動詞の後ろは目的格。'],
+ ['These are ( ) pencils.',['our','we','us','ours'],'名詞の前は所有格。'],
+ ['There are three ( ) in the park.',['children','childs','child','childrens'],'childの複数形は不規則にchildren。']
+]);
+add('eng','can・命令文',1,[
+ ['I can ( ) the piano.',['play','plays','playing','to play'],'canの後ろは原形。'],
+ ['( ) quiet in the library.',['Be','Are','Is','Do'],'be動詞の命令文はBeで始める。'],
+ ['( ) open the window. It\'s cold.',['Don\'t','Not','No','Doesn\'t'],'否定の命令文はDon\'t＋原形。'],
+ ['A: Can you swim? B: No, I ( ).',['can\'t','don\'t','am not','doesn\'t'],'Can ～? にはcan/can\'tで答える。']
+]);
+add('eng','現在進行形・過去形',3,[
+ ['Look! The boys ( ) soccer in the park.',['are playing','play','plays','is playing'],'Look! は「今まさに」→ 現在進行形。主語は複数。'],
+ ['What are you doing now? — I ( ) my homework.',['am doing','do','did','doing'],'進行形でたずねられたら進行形で答える。'],
+ ['I ( ) to Kyoto last summer.',['went','go','goed','going'],'last summer → 過去。goの過去形はwent（不規則）。'],
+ ['( ) you watch TV yesterday?',['Did','Do','Were','Are'],'一般動詞の過去の疑問文はDid。'],
+ ['She ( ) her room yesterday.',['cleaned','cleans','clean','cleaning'],'規則動詞の過去形はed。']
+]);
+add('eng','単語・会話',1,[
+ ['「12月」を英語で書くと？',['December','November','October','January'],'December。月名は大文字で始める。'],
+ ['「水曜日」を英語で書くと？',['Wednesday','Thursday','Tuesday','Saturday'],'Wednesday（dを読まない）。'],
+ ['「宿題」を英語で書くと？',['homework','housework','classroom','textbook'],'homeworkは数えられない名詞。'],
+ ['A: Thank you. B: ( )',['You\'re welcome.','Yes, I do.','I\'m fine.','Nice to meet you.'],'お礼への返事。']
+]);
+
+/* 国語（国学院らしく古典・言葉の決まりも厚めに） */
+add('jpn','漢字',1,[
+ ['「穏やか」の読みは？',['おだやか','なごやか','すこやか','にこやか'],'穏＝おだ（やか）。'],
+ ['「承る」の読みは？',['うけたまわる','たてまつる','こころざす','うけおう'],'「聞く・受ける」のけんじょう語。'],
+ ['「著しい」の読みは？',['いちじるしい','おびただしい','まぎらわしい','たのもしい'],'「目立つほどはっきりしている」。'],
+ ['「要点をカンケツに述べる」のカンケツは？',['簡潔','完結','間潔','簡決'],'簡単で要領よい＝簡潔。完結は「終わる」。'],
+ ['「兄とはタイショウ的な性格だ」のタイショウは？',['対照','対象','対称','大将'],'ちがいがはっきりする＝対照。'],
+ ['「左右タイショウの図形」のタイショウは？',['対称','対照','対象','大正'],'つりあっている＝対称。数学でも使う。']
+]);
+add('jpn','語彙・慣用句',1,[
+ ['「猫の手も借りたい」の意味は？',['非常に忙しい','とても暇だ','動物が好きだ','人の助けがいらない'],'だれでもいいから手伝ってほしいほど忙しい。'],
+ ['感心する意味の「□を巻く」。□に入るのは？',['舌','手','首','腹'],'舌を巻く。'],
+ ['「一石二鳥」の意味は？',['一つのことで二つの利益を得る','二度失敗する','初めの気持ちを忘れない','どれも似ている'],'石一つで鳥二羽。'],
+ ['「つぶさに観察する」の「つぶさに」の意味は？',['細かく詳しく','急いで','ぼんやりと','少しだけ'],'具に＝くわしく。']
+]);
+add('jpn','文法',2,[
+ ['「僕は 毎朝 早く 起きる。」の文節の数は？',['4','5','6','3'],'僕は／毎朝／早く／起きる。「ネ」を入れて区切る。'],
+ ['「美しい花が咲いた。」の単語の数は？',['5','3','4','6'],'美しい／花／が／咲い／た。'],
+ ['「静かな」の品詞は？',['形容動詞','形容詞','連体詞','副詞'],'「静かだ」と言い切れる → 形容動詞。'],
+ ['「大きな」の品詞は？',['連体詞','形容詞','形容動詞','副詞'],'「大きだ」とは言えず、体言だけを修飾 → 連体詞。'],
+ ['「白い 鳥が 空を 飛ぶ。」の述語は？',['飛ぶ','鳥が','空を','白い'],'「どうする」にあたる文節。'],
+ ['「ゆっくり 歩く」の「ゆっくり」の働きは？',['連用修飾語','連体修飾語','主語','接続語'],'用言「歩く」をくわしくしている。']
+]);
+add('jpn','古典',2,[
+ ['歴史的仮名遣い「いふ」を現代仮名遣いにすると？',['いう','いふ','ゆう','いく'],'語中・語尾の「は・ひ・ふ・へ・ほ」→「わ・い・う・え・お」。'],
+ ['「をかし」を現代仮名遣いにすると？',['おかし','をかし','おがし','うかし'],'「を」→「お」。'],
+ ['「今は昔、竹取の翁といふ者ありけり。」で始まる作品は？',['竹取物語','枕草子','徒然草','平家物語'],'日本最古の物語といわれる。'],
+ ['古語「いと」の意味は？',['とても','少し','いつも','まったく'],'「いとうつくしうてゐたり」＝とてもかわいらしい様子で座っている。'],
+ ['「あやしがりて寄りて見るに」の「あやしがりて」の意味は？',['不思議に思って','いやがって','疑って逃げて','あやまって'],'あやし＝不思議だ。'],
+ ['「春はあけぼの」で始まる随筆の作者は？',['清少納言','紫式部','兼好法師','紀貫之'],'『枕草子』。']
+]);
+const PASS='冬の朝、ぼくは白い息をはきながら駅まで走った。いつもの電車に乗り遅れそうだったからだ。ホームに着くと、電車はちょうど出たところだった。それを見て、ぼくは思わず笑ってしまった。走ったおかげで、体はすっかり温まっていたからだ。';
+add('jpn','読解',2,[
+ ['文章中の「それ」が指す内容は？',['電車がちょうど出たところだったこと','白い息をはいたこと','駅まで走ったこと','体が温まったこと'],'指示語の直前を見る。',null,PASS],
+ ['「ぼく」が笑ったいちばんの理由は？',['走ったことで体が温まっていたから','電車に間に合ったから','友達に会えたから','電車が遅れていたから'],'最後の文「～からだ」が理由。',null,PASS],
+ ['「雨が降った。（　）、試合は中止になった。」に入る接続語は？',['だから','しかし','または','たとえば'],'原因→結果は順接。'],
+ ['「彼は努力した。（　）、合格できなかった。」に入る接続語は？',['しかし','だから','そして','つまり'],'予想と反対の結果は逆接。']
+]);
+
+/* 理科 */
+add('sci','植物',1,[
+ ['図のAの名前は？',['柱頭','やく','子房','胚珠'],'めしべの先。花粉がつく所。',['flower']],
+ ['図のBの名前は？',['やく','柱頭','がく','花弁'],'おしべの先の花粉が入った袋。',['flower']],
+ ['図のEは受粉後に何になる？',['種子','果実','花弁','根'],'Eは胚珠 → 種子。子房 → 果実。',['flower']],
+ ['裸子植物はどれ？',['マツ','アブラナ','サクラ','ツツジ'],'子房がなく胚珠がむき出し。'],
+ ['単子葉類はどれ？',['トウモロコシ','ホウセンカ','アサガオ','タンポポ'],'葉脈は平行脈、根はひげ根。'],
+ ['シダ植物やコケ植物のふえ方は？',['胞子','種子','球根','分裂'],'種子をつくらない。']
+]);
+add('sci','身のまわりの物質',2,[
+ ['質量54g・体積20cm³の物質の密度は？',['2.7 g/cm³','1080 g/cm³','0.37 g/cm³','7.4 g/cm³'],'密度＝質量÷体積。54÷20=2.7（アルミニウム）。'],
+ ['二酸化炭素を石灰水に通すとどうなる？',['白くにごる','青くなる','変化しない','赤くなる'],'二酸化炭素の確認方法。'],
+ ['酸素の性質はどれ？',['ものを燃やすはたらきがある','火を近づけるとポンと音を立てて燃える','水にとけやすく空気より軽い','鼻をさすにおいがある'],'2番目は水素、3・4番目はアンモニア。'],
+ ['図の集め方（水上置換法）が適する気体は？',['水にとけにくい気体','水にとけやすく空気より軽い気体','水にとけやすく空気より重い気体','どんな気体でもよい'],'水と入れかえて集める。',['water']],
+ ['水を加熱したグラフで、Bのとき起きていることは？',['沸騰している（液体→気体）','融解している','温度が上がり続けている','凝固している'],'100℃で温度が一定 → 沸騰。Aは融解。',['heat']],
+ ['水80gに食塩20gをとかした食塩水の質量パーセント濃度は？',['20%','25%','80%','16%'],'20÷(80+20)×100=20%。水だけでわらない。']
+]);
+add('sci','光・音・力',2,[
+ ['物体を焦点距離の2倍の位置（2F）に置いた。スクリーンにうつる像は？',['実物と同じ大きさの倒立の実像','大きい正立の虚像','小さい倒立の実像','像はできない'],'2Fの位置 → 反対側の2Fに同じ大きさの実像。',['lens']],
+ ['光が水中から空気中へ進むとき、屈折角は入射角より？',['大きくなる','小さくなる','同じ','0になる'],'空気側の角が大きくなる。角度が大きすぎると全反射。'],
+ ['音の高さを決めるのは？',['振動数','振幅','音源の色','まわりの明るさ'],'振動数が多いほど高い音。振幅は大きさ。'],
+ ['雷が光ってから3秒後に音が聞こえた。音速を340m/sとすると距離は？',['1020m','113m','340m','3400m'],'340×3=1020m。'],
+ ['グラフのばねに6Nの力を加えたときののびは？',['12cm','6cm','8cm','3cm'],'2Nで4cm → 1Nで2cm。比例（フックの法則）。',['spring']],
+ ['地球上で100gの物体にはたらく重力の大きさは？',['約1N','約100N','約10N','約0.1N'],'100g → 約1N が中学のきまり。']
+]);
+add('sci','大地の変化',2,[
+ ['グラフで、震源から80kmの地点の初期微動継続時間は？',['10秒','20秒','30秒','5秒'],'P波10秒、S波20秒で到着 → 差10秒。',['quake']],
+ ['震源からの距離が大きいほど、初期微動継続時間は？',['長くなる','短くなる','変わらない','0になる'],'距離に比例して長くなる。'],
+ ['マグマのねばりけが強い火山の形は？',['ドーム状（もり上がった形）','傾斜がゆるやかなたて状','平らで広い形','くぼんだ形'],'白っぽい溶岩・激しい噴火（例：昭和新山）。'],
+ ['花こう岩のように、大きな結晶だけでできたつくりは？',['等粒状組織','斑状組織','石基','地層'],'地下深くでゆっくり冷えた深成岩。'],
+ ['サンゴの化石が見つかった地層ができた当時の環境は？',['あたたかく浅い海','冷たい深い海','湖','砂漠'],'示相化石。'],
+ ['アンモナイトの化石からわかる時代は？',['中生代','古生代','新生代','先カンブリア時代'],'示準化石。三葉虫は古生代。']
+]);
+
+/* 社会（地理は地図・雨温図、歴史は古代～中世） */
+const WL={labels:{eu:'A',af:'B',na:'C',sa:'D',au:'E',an:'F'},oceans:{pa:'X',at:'Y',in:'Z'}};
+add('soc','世界の姿',1,[
+ ['地図中Aの大陸は？',['ユーラシア大陸','アフリカ大陸','北アメリカ大陸','南アメリカ大陸'],'世界最大の大陸。日本もこの大陸の東にある。',['world',WL]],
+ ['地図中Dの大陸は？',['南アメリカ大陸','北アメリカ大陸','アフリカ大陸','オーストラリア大陸'],'アンデス山脈・アマゾン川がある。',['world',WL]],
+ ['地図中Xの海洋は？',['太平洋','大西洋','インド洋','北極海'],'三大洋で最大。',['world',WL]],
+ ['地図中Zの海洋は？',['インド洋','太平洋','大西洋','北極海'],'アフリカとオーストラリアの間。',['world',WL]],
+ ['赤道が通過する大陸はどれ？',['アフリカ大陸','オーストラリア大陸','北アメリカ大陸','南極大陸'],'赤道はアフリカ中部・南アメリカ北部などを通る。',['world',{}]],
+ ['地図中の点P（東京）のおよその緯度・経度は？',['北緯36度・東経140度','南緯36度・東経140度','北緯36度・西経140度','北緯140度・東経36度'],'赤道より北＝北緯、本初子午線より東＝東経。',['world',{pt:[139.7,35.7]}]],
+ ['学校のある杉並区がのっている台地は？',['武蔵野台地','下総台地','相模原台地','牧ノ原台地'],'東京西部に広がる関東ローム層の台地。'],
+ ['井の頭池を水源とし、久我山付近を流れる川は？',['神田川','多摩川','隅田川','荒川'],'神田川は隅田川へ合流する。']
+]);
+add('soc','地図・時差',2,[
+ ['日本（東経135度）が1月1日午前10時のとき、ロンドン（経度0度）は？',['1月1日 午前1時','1月1日 午後7時','12月31日 午後1時','1月1日 午前9時'],'135÷15=9時間。東の方が時刻が進んでいる → 9時間もどす。'],
+ ['経度何度で1時間の時差になる？',['15度','30度','12度','24度'],'360度÷24時間=15度。'],
+ ['中心からの距離と方位が正しい地図の図法は？',['正距方位図法','メルカトル図法','モルワイデ図法','サンソン図法'],'航空図に使われる。'],
+ ['メルカトル図法の特徴は？',['角度が正しく、航海図に使われた','面積が正しい','中心からの距離が正しい','高緯度ほど面積が小さくなる'],'高緯度ほど実際より大きく表される。']
+]);
+add('soc','世界の気候と暮らし',2,[
+ ['この雨温図の気候帯は？',['熱帯（熱帯雨林気候）','乾燥帯（砂漠気候）','温帯（地中海性気候）','冷帯（亜寒帯）'],'1年中25℃以上で雨が多い。',['climate',{t:[26.5,27.1,27.5,28,28.3,28.3,27.9,27.9,27.6,27.6,27,26.4],r:[243,159,185,179,171,162,159,175,169,194,256,288]}]],
+ ['この雨温図の気候は？',['温帯（地中海性気候）','熱帯','冷帯','寒帯'],'夏に雨が少なく乾燥し、冬に雨が多い。オリーブ・ぶどう栽培。',['climate',{t:[8.4,9.1,11.5,14.1,18.4,22.5,25.4,25.4,21.8,17.4,12.4,9.2],r:[67,74,57,78,52,34,19,37,73,113,111,82]}]],
+ ['この雨温図の気候帯は？',['乾燥帯','熱帯','温帯','寒帯'],'1年を通して雨がほとんど降らない。',['climate',{t:[14,15,18,21,25,27,28,28,26,24,19,15],r:[5,4,4,1,0,0,0,0,0,1,3,5]}]],
+ ['モンゴルの遊牧民が使う移動式の住居は？',['ゲル','イグルー','高床式住居','日干しれんがの家'],'組み立て・解体がしやすい。'],
+ ['アンデス山脈の高地で飼育される動物は？',['リャマ・アルパカ','ラクダ','トナカイ','カンガルー'],'毛や荷物運びに利用。'],
+ ['イスラム教の聖地は？',['メッカ','エルサレムのみ','バチカン','ガンジス川'],'1日5回メッカの方向に祈る。']
+]);
+add('soc','歴史（古代）',2,[
+ ['?に入る時代は？',['飛鳥時代','室町時代','江戸時代','戦国時代'],'古墳→飛鳥→奈良→平安。',['timeline']],
+ ['縄文時代の特徴は？',['縄文土器・貝塚・たて穴住居','稲作が本格的に広まる','古墳がつくられる','鉄砲が伝わる'],'狩り・漁・採集のくらし。'],
+ ['邪馬台国の女王は？',['卑弥呼','推古天皇','持統天皇','光明皇后'],'『魏志』倭人伝に記録。'],
+ ['聖徳太子が役人の心構えとして定めたものは？',['十七条の憲法','冠位十二階','大宝律令','御成敗式目'],'冠位十二階は能力で役人を取り立てる制度。'],
+ ['645年、大化の改新を始めた中心人物は？',['中大兄皇子・中臣鎌足','聖徳太子・蘇我馬子','天武天皇','藤原道長'],'蘇我氏をたおした。'],
+ ['743年、開墾した土地の永久私有を認めた法は？',['墾田永年私財法','班田収授法','三世一身法','大宝律令'],'公地公民がくずれ、荘園が生まれるきっかけ。'],
+ ['ナイル川流域でおこった文明は？',['エジプト文明','メソポタミア文明','インダス文明','中国文明'],'ピラミッド・象形文字・太陽暦。'],
+ ['メソポタミア文明で使われた文字は？',['くさび形文字','甲骨文字','象形文字','インダス文字'],'粘土板に刻んだ。']
+]);
+add('soc','歴史（平安・鎌倉）',3,[
+ ['摂関政治の全盛期を築いた親子は？',['藤原道長・頼通','平清盛・重盛','源頼朝・頼家','桓武天皇・嵯峨天皇'],'娘を天皇のきさきにして権力をにぎった。'],
+ ['かな文字で『源氏物語』を書いたのは？',['紫式部','清少納言','紀貫之','小野小町'],'国風文化。'],
+ ['将軍と御家人の、土地を仲立ちとした主従関係を何という？',['御恩と奉公','班田収授','摂関政治','院政'],'御恩＝領地の保護・新しい領地、奉公＝戦いへの参加。'],
+ ['1221年、承久の乱の後に幕府が京都に置いたものは？',['六波羅探題','京都所司代','大宰府','鎮守府'],'朝廷の監視と西国の御家人の統率。'],
+ ['1232年、北条泰時が定めた武士の法律は？',['御成敗式目','武家諸法度','大宝律令','十七条の憲法'],'最初の武家法。']
+]);
+
+/* 自動生成問題（何度でも新しい数で出る） */
+const GEN={
+ math:[
+  {u:'正負の数',d:1,g(){const a=rnd(-9,9)||3,b=rnd(-9,9)||-4,c=rnd(2,6);const ans=a-b*c;return{q:`${a} − ${b<0?'('+b+')':b} × ${c} を計算すると？`,c:[ans,a+b*c,(a-b)*c,-ans].map(String),e:`かけ算が先。(${b})×${c}=${b*c}、${a}−(${b*c})=${ans}。`}}},
+  {u:'正負の数',d:1,g(){const a=-rnd(2,9),b=rnd(2,9),c=-rnd(2,5);const ans=a*b*c;return{q:`(${a}) × ${b} × (${c}) を計算すると？`,c:[ans,-ans,a*b+c,a+b+c].map(String),e:`負の数が2個 → 答えは正。${Math.abs(a)}×${b}×${Math.abs(c)}=${Math.abs(ans)}。`}}},
+  {u:'一次方程式',d:2,g(){const x=rnd(-6,8),a=rnd(2,7),c=rnd(1,a-1)||1,b=rnd(-9,9),d=(a-c)*x+b;return{q:`方程式 ${a}x ${b<0?'−':'+'} ${Math.abs(b)} = ${c===1?'':c}x ${d<0?'−':'+'} ${Math.abs(d)} の解は？`,c:[`x=${x}`,`x=${-x-1}`,`x=${x+1}`,`x=${x-2}`],e:`xを左辺、数を右辺に移項：${a-c}x=${d-b} → x=${x}。`}}},
+  {u:'文字と式',d:1,g(){const a=rnd(2,6),b=rnd(1,5),c=rnd(2,4),d=rnd(1,6);const k=a-c,m=b+d;const f=(k,m)=>k===0?String(m):`${k===1?'':k===-1?'-':k}x ${m<0?'−':'+'} ${Math.abs(m)}`;return{q:`(${a}x + ${b}) − (${c}x − ${d}) を計算すると？`,c:[f(k,m),f(k,b-d),f(a+c,m),f(k,-m)],e:`かっこの前が−なので符号が変わる：${a}x+${b}−${c}x+${d}。`}}}
+ ]
+};
+const genQ=(gi,s)=>{const r=gi.g();const u=[...new Set(r.c)];const pre=String(r.c[0]).startsWith('x=')?'x=':'';let g=0;while(u.length<4&&g++<50){const v=pre+rnd(-15,15);if(!u.includes(v))u.push(v)}const cc=[...new Set(u)].slice(0,4);return{id:'g_'+s+'_'+gi.u,gen:1,s,u:gi.u,d:gi.d,q:r.q,c:cc,e:r.e}};
+
+const UNITS={};for(const k of SK)UNITS[k]=[...new Set(Q.filter(q=>q.s===k).map(q=>q.u))];
+const QBY=Object.fromEntries(Q.map(q=>[q.id,q]));
+
+/* ========== 状態と保存 ========== */
+const LK='kgWinter.v1';
+const blank=()=>({v:1,savedAt:0,nick:'',pts:0,days:{},streak:0,last:'',focus:[],boost:2,goal:20,classN:160,log:[],wrong:{},games:{calc:0,word:0},ai:null,sets:0});
+let S=blank();
+try{const r=localStorage.getItem(LK);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
+let db=null,dref=null,dbOK=false,saveT=null;
+const save=()=>{S.savedAt=Date.now();try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}
+ if(dbOK&&dref){clearTimeout(saveT);saveT=setTimeout(()=>{dref.set({json:JSON.stringify(S),savedAt:S.savedAt}).catch(()=>{})},1200)}};
+const today=()=>{const k=dkey();if(!S.days[k])S.days[k]={pts:0,n:0,ok:0,ms:0,goal:false,games:0};return S.days[k]};
+const addPts=n=>{S.pts+=n;today().pts+=n;$('#hdrPt').textContent=S.pts+' pt'};
+
+/* ========== キャラクター ========== */
+const owl=(mood='n',w=150)=>{const eye=mood==='h'?`<path d="M58,78 Q68,68 78,78" stroke="#151a33" stroke-width="4" fill="none"/><path d="M102,78 Q112,68 122,78" stroke="#151a33" stroke-width="4" fill="none"/>`
+ :mood==='s'?`<circle cx="68" cy="80" r="13" fill="#fff"/><circle cx="112" cy="80" r="13" fill="#fff"/><circle cx="70" cy="84" r="6" fill="#151a33"/><circle cx="110" cy="84" r="6" fill="#151a33"/><path d="M56,64 L80,70 M124,64 L100,70" stroke="#151a33" stroke-width="3"/>`
+ :`<circle cx="68" cy="80" r="15" fill="#fff"/><circle cx="112" cy="80" r="15" fill="#fff"/><circle cx="70" cy="80" r="7" fill="#151a33"/><circle cx="110" cy="80" r="7" fill="#151a33"/><circle cx="72" cy="77" r="2.5" fill="#fff"/><circle cx="112" cy="77" r="2.5" fill="#fff"/>`;
+ return `<svg class="owl" viewBox="0 0 180 200" width="${w}" aria-label="フクロウのクーガ"><path d="M40,40 L52,8 L70,34 Z M140,40 L128,8 L110,34 Z" fill="#8a5a2b"/><ellipse cx="90" cy="110" rx="68" ry="80" fill="#a8743d"/><ellipse cx="90" cy="135" rx="42" ry="50" fill="#f3dfb8"/>
+ <path d="M60,150 q10,8 20,0 q10,8 20,0 q10,8 20,0" stroke="#c9a46b" stroke-width="3" fill="none"/><ellipse cx="68" cy="80" rx="24" ry="22" fill="#f3dfb8"/><ellipse cx="112" cy="80" rx="24" ry="22" fill="#f3dfb8"/>${eye}<path d="M84,94 L96,94 L90,106 Z" fill="#ff9f1c"/>
+ <path d="M30,112 Q26,150 52,170 L44,120Z M150,112 Q154,150 128,170 L136,120Z" fill="#8a5a2b"/><path d="M40,108 Q90,126 140,108 L142,122 Q90,140 38,122Z" fill="#ff6a3d"/><path d="M118,118 L128,150 L112,150Z" fill="#e2502a"/><path d="M70,188 l-6,8 M76,188 v9 M104,188 v9 M110,188 l6,8" stroke="#ff9f1c" stroke-width="4" stroke-linecap="round"/></svg>`};
+const nm=()=>S.nick?S.nick+'さん':'キミ';
+const TALK={
+ hello:['おかえり！今日も来てくれてうれしいな。','冬休みの毎日の30分が、3学期のスタートダッシュになるよ。','顔を出してくれただけで、もう一歩前進だね！'],
+ ok:['正解！その調子！','ナイス！ちゃんと身についてるね。','すごい！考え方がバッチリ。','いいね！自信をもっていこう。'],
+ ng:['おしい！まちがえた問題こそ伸びしろだよ。','だいじょうぶ、解説を読めば次は解ける！','ここで気づけたのがラッキー。まちがい直しリストに入れておいたよ。'],
+ slow:['正解！でも少し時間がかかったね。次はもう少しテンポよくいこう。'],
+ rush:['あわてなくて大丈夫。問題文をもう一度ゆっくり読んでみよう。']
+};
+
+/* ========== 出題ロジック ========== */
+const unitStat=()=>{const m={};for(const [id,ok,ms,ts,s,u] of S.log){const k=s+'|'+u;const o=m[k]||(m[k]={s,u,n:0,ok:0,ms:0,fastNg:0,slowOk:0});o.n++;o.ok+=ok;o.ms+=ms;const t=SUBJ[s].t*1000;if(!ok&&ms<t*0.3)o.fastNg++;if(ok&&ms>t*1.5)o.slowOk++}return m};
+const subjWeight=()=>{const cnt={};SK.forEach(k=>cnt[k]=0);S.log.slice(-200).forEach(l=>cnt[l[4]]++);const tot=Math.max(1,S.log.slice(-200).length);
+ return SK.map(k=>{let w=1;if(S.focus.includes(k))w*=S.boost;const share=cnt[k]/tot;w*=share<0.12?1.3:1;return[k,w]})};
+const wPick=ws=>{const sum=ws.reduce((a,b)=>a+b[1],0);let r=Math.random()*sum;for(const [k,w] of ws){r-=w;if(r<=0)return k}return ws[0][0]};
+const weakUnits=()=>{const st=unitStat();return Object.values(st).filter(o=>o.n>=2&&o.ok/o.n<0.7).sort((a,b)=>a.ok/a.n-b.ok/b.n)};
+const pickQ=(s,u,avoid)=>{let pool=Q.filter(q=>q.s===s&&(!u||q.u===u)&&!avoid.has(q.id));const gens=(GEN[s]||[]).filter(g=>!u||g.u===u);
+ const seen=new Set(S.log.slice(-150).map(l=>l[0]));const fresh=pool.filter(q=>!seen.has(q.id));
+ if(gens.length&&(Math.random()<0.3||!pool.length))return genQ(pick(gens),s);
+ if(fresh.length)return pick(fresh);if(pool.length)return pick(pool);if(gens.length)return genQ(pick(gens),s);return null};
+const buildSet=(mode,arg)=>{const out=[],avoid=new Set();const push=q=>{if(q&&!avoid.has(q.id+q.q)){avoid.add(q.id);avoid.add(q.id+q.q);out.push(q)}};
+ if(mode==='review'){const ids=Object.keys(S.wrong).sort((a,b)=>S.wrong[a].t-S.wrong[b].t);shuffle(ids).slice(0,8).forEach(id=>QBY[id]&&push(QBY[id]));return out}
+ if(mode==='weak'){const wu=weakUnits();for(let i=0;i<5;i++){if(wu.length){const w=wu[i%Math.min(3,wu.length)];push(pickQ(w.s,w.u,avoid))}else push(pickQ(wPick(subjWeight()),null,avoid))}return out}
+ if(mode==='subj'){for(let i=0;i<10;i++)push(pickQ(arg,null,avoid));return out}
+ if(mode==='unit'){for(let i=0;i<6;i++)push(pickQ(arg[0],arg[1],avoid));return out}
+ /* daily: 10問。うち2～3問は苦手・まちがい直しをまぜる */
+ const wrongIds=Object.keys(S.wrong).filter(id=>QBY[id]);const wu=weakUnits();let k=0;
+ if(wrongIds.length){push(QBY[pick(wrongIds)]);k++}
+ if(wu.length){const w=pick(wu.slice(0,3));push(pickQ(w.s,w.u,avoid));k++}
+ let guard=0;while(out.length<10&&guard++<60)push(pickQ(wPick(subjWeight()),null,avoid));
+ return shuffle(out)};
+
+/* ========== クイズ画面 ========== */
+let QZ=null;
+const start=(mode,arg,label)=>{const set=buildSet(mode,arg);if(!set.length){toast('まちがえた問題はまだありません。まずは「今日の10問」から！');return}
+ QZ={mode,label,set,i:0,ok:0,pts:0,t0:0,ans:false};show('quiz');renderQ()};
+const renderQ=()=>{const z=QZ,q=z.set[z.i];z.order=shuffle(q.c.map((c,i)=>[c,i===0]));z.ans=false;z.t0=performance.now();
+ const fig=q.f?`<div class="fig">${F[q.f[0]](q.f[1]||{})}</div>`:'';const pas=q.p?`<div class="passage">${q.p}</div>`:'';
+ $('#quiz').innerHTML=`<div class="qtop"><span>${esc(z.label)}　${z.i+1}/${z.set.length}</span><div class="meter"><i style="width:${z.i/z.set.length*100}%"></i></div><span id="tm">0秒</span></div>
+ <div class="card" style="margin-top:12px"><span class="tag" style="background:${SUBJ[q.s].c}">${SUBJ[q.s].n}</span> <span class="mute">${esc(q.u)}${q.gen?'・自動作成問題':''}${S.wrong[q.id]?'・まちがい直し':''}</span>
+ ${pas}<div class="qtext">${q.q}</div>${fig}<div class="chs">${z.order.map((o,i)=>`<button data-i="${i}"><b>${'アイウエ'[i]}</b><span>${o[0]}</span></button>`).join('')}</div></div><div id="fbk"></div>`;
+ clearInterval(z.tick);z.tick=setInterval(()=>{const el=$('#tm');if(el)el.textContent=Math.floor((performance.now()-z.t0)/1000)+'秒'},1000)};
+const answer=i=>{const z=QZ;if(z.ans)return;z.ans=true;clearInterval(z.tick);const q=z.set[z.i],ms=Math.round(performance.now()-z.t0),ok=z.order[i][1];
+ document.querySelectorAll('.chs button').forEach((b,j)=>{if(z.order[j][1])b.classList.add('ok');else if(j===i)b.classList.add('ng');b.disabled=true});
+ S.log.push([q.id,ok?1:0,Math.min(ms,600000),Date.now(),q.s,q.u]);if(S.log.length>1500)S.log=S.log.slice(-1500);
+ const td=today();td.n++;td.ms+=Math.min(ms,180000);
+ let gain=0;if(ok){z.ok++;td.ok++;gain=S.wrong[q.id]?3:2;if(S.wrong[q.id]){S.wrong[q.id].c=(S.wrong[q.id].c||0)+1;if(S.wrong[q.id].c>=2)delete S.wrong[q.id]}}
+ else if(!q.gen){S.wrong[q.id]={t:Date.now(),c:0}}
+ if(gain){addPts(gain);z.pts+=gain}
+ const t=SUBJ[q.s].t*1000;const kind=ok?(ms>t*1.5?'slow':'ok'):(ms<t*0.3?'rush':'ng');
+ const msg=pick(TALK[kind]);checkGoal();save();
+ $('#fbk').innerHTML=`<div class="fb">${owl(ok?'h':'s',70)}<div class="card"><h3 style="color:${ok?'var(--ok)':'var(--ng)'}">${ok?'正解！ +'+gain+'pt':'ざんねん…'}</h3><div>${msg}</div><div class="mute" style="margin-top:6px">解説：${q.e}（${(ms/1000).toFixed(0)}秒）</div>
+ <button class="big" id="bNext" style="margin-top:12px;width:100%">${z.i+1<z.set.length?'次の問題へ':'結果を見る'}</button></div></div>`;$('#bNext').focus()};
+const next=()=>{QZ.i++;if(QZ.i<QZ.set.length)renderQ();else finish()};
+const finish=()=>{const z=QZ;S.sets++;const rate=z.ok/z.set.length;let bonus=rate===1?10:rate>=0.8?5:0;if(bonus){addPts(bonus);z.pts+=bonus}
+ const invite=S.sets%3===0;save();
+ const msg=rate===1?'全問正解！パーフェクト！今の集中力、最高だったよ。':rate>=0.7?'よくできました！まちがえた問題は「まちがい直し」でもう一度ためそう。':'今日は「わかっていないところ」が見つかった日。それがいちばん大事な収穫だよ。';
+ $('#quiz').innerHTML=`<div class="card res">${owl(rate>=0.7?'h':'n',120)}<div class="mute">${esc(z.label)}の結果</div><div class="num">${z.ok}/${z.set.length}</div><div>獲得 <b>${z.pts}pt</b>${bonus?'（ボーナス+'+bonus+'）':''}</div>
+ <p>${msg}</p>${invite?`<p style="color:var(--acc);font-weight:800">クーガ：がんばったからちょっと休けい！ゲームで遊ぼうよ！</p>`:''}
+ <div class="go"><button class="big" id="bAgain">もう10問</button>${invite?'<button class="sub" id="bToGame">ゲームへ</button>':''}<button class="sub" id="bHome">ホームへ</button></div></div>`};
+const checkGoal=()=>{const td=today();const mins=td.ms/60000;if(!td.goal&&(td.n>=S.goal||mins>=30)){td.goal=true;addPts(30);setTimeout(()=>modal(`${owl('h',110)}<h2 style="margin:6px 0">今日のミッション達成！</h2><div class="num">+30pt</div><p>${nm()}、今日もやりきったね！カレンダーに★がついたよ。</p><button class="big" id="mClose">やったね！</button>`),400)}};
+
+/* ========== ホーム ========== */
+const rankCalc=()=>{const L=S.log.slice(-120);if(L.length<10)return null;let w=0,ok=0;L.forEach(l=>{const q=QBY[l[0]];const d=q?q.d:1.5;w+=d;ok+=l[1]*d});
+ const acc=ok/w;const vol=Math.min(S.log.length/400,1);const str=Math.min(S.streak/14,1);
+ const score=acc*70+vol*15+str*15;const pct=Math.max(3,Math.min(98,score));return{rank:Math.max(1,Math.round(S.classN*(1-pct/100))+1),pct,acc}};
+const renderHome=()=>{const td=today();$('#hdrPt').textContent=S.pts+' pt';$('#sToday').textContent=td.pts;$('#sStreak').textContent=S.streak+'日';
+ $('#sDone').textContent=td.n+'/'+S.goal;const mins=Math.floor(td.ms/60000);$('#mToday').style.width=Math.min(100,Math.max(td.n/S.goal,mins/30)*100)+'%';
+ $('#missionTxt').textContent=td.goal?'今日のミッション達成ずみ！ここからはボーナスタイム':`今日のミッション：${S.goal}問 または 30分（いま ${td.n}問・${mins}分）`;
+ $('#owlHome').innerHTML=owl(td.goal?'h':'n',150);
+ const r=rankCalc();if(r){$('#rankNum').textContent=r.rank+'位';const prev=S.prevRank;$('#rankMsg').textContent=`学年${S.classN}人中の推定。最近の正答率 ${Math.round(r.acc*100)}%。`+(prev&&prev>r.rank?`前回より${prev-r.rank}位アップ！`:r.rank<=S.classN*0.3?'上位30%圏内！この調子！':'苦手克服で順位アップをねらおう！')}
+ /* カレンダー：今日の週から5週分 */
+ const c=$('#cal');const base=new Date();base.setDate(base.getDate()-base.getDay()-7);let h='';'日月火水木金土'.split('').forEach(d=>h+=`<div style="background:none;aspect-ratio:auto;font-weight:700">${d}</div>`);
+ for(let i=0;i<35;i++){const d=new Date(base);d.setDate(base.getDate()+i);const k=dkey(d),o=S.days[k];const isT=k===dkey(),fut=d>new Date();
+  h+=`<div class="${o&&o.n>0?'done':''} ${o&&o.goal?'goal':''} ${isT?'today':''} ${fut&&!isT?'fut':''}">${d.getDate()===1?(d.getMonth()+1)+'/1':d.getDate()}</div>`}c.innerHTML=h;
+ const cnt={};SK.forEach(k=>cnt[k]=0);S.log.forEach(l=>cnt[l[4]]++);const mx=Math.max(1,...Object.values(cnt));
+ $('#balance').innerHTML=SK.map(k=>`<div class="r"><b>${SUBJ[k].n}</b><div class="bar"><i style="width:${cnt[k]/mx*100}%;background:${SUBJ[k].c}"></i></div><span>${cnt[k]}問</span></div>`).join('');
+ $('#focusLbl').textContent=S.focus.length?'強化科目：'+S.focus.map(k=>SUBJ[k].n).join('・')+`（出題率×${S.boost}）`:'強化科目：なし（全教科同じ割合）';
+ const less=SK.filter(k=>cnt[k]<mx*0.5);if(!$('#bubHome').dataset.fixed)$('#bubHome').innerHTML=less.length&&S.log.length>20?`${nm()}、最近<b>${less.map(k=>SUBJ[k].n).join('・')}</b>が少なめだよ。今日の10問で少し多めに出すね！`:esc(pick(TALK.hello))};
+
+/* 毎日のログインボーナス */
+let started=false;
+const startDay=()=>{if(started)return;started=true;const k=dkey();
+ if(S.last!==k){const y=new Date();y.setDate(y.getDate()-1);S.streak=S.last===dkey(y)?S.streak+1:1;S.last=k;S.prevRank=(rankCalc()||{}).rank||null;today();const bonus=10+Math.min(20,(S.streak-1)*2);addPts(bonus);save();
+  const lines=['冬休みは「毎日少し」がいちばん強い！','今日の目標は30分。タイマーより先に、クーガが応援してるよ！','連続記録がのびるほどボーナスも増えるよ。'];
+  modal(`${owl('h',120)}<h2 style="margin:6px 0">今日のログインボーナス</h2><div class="num">+${bonus}pt</div><p>${S.streak}日連続！${S.streak>1?'（連続ボーナス+'+Math.min(20,(S.streak-1)*2)+'）':''}<br>${pick(lines)}</p><button class="big" id="mClose">今日もがんばる！</button>`)}
+ renderHome()};
+
+/* ========== 分析 ========== */
+const renderAna=()=>{const st=unitStat();const bys={};SK.forEach(k=>bys[k]={n:0,ok:0,ms:0});Object.values(st).forEach(o=>{bys[o.s].n+=o.n;bys[o.s].ok+=o.ok;bys[o.s].ms+=o.ms});
+ $('#anaTop').innerHTML=SK.map(k=>{const b=bys[k],a=b.n?Math.round(b.ok/b.n*100):null;return `<div class="stat"><div class="l" style="color:${SUBJ[k].c};font-weight:800">${SUBJ[k].n}</div><div class="num">${a===null?'―':a+'%'}</div><div class="l">${b.n}問・平均${b.n?Math.round(b.ms/b.n/1000):0}秒</div></div>`}).join('');
+ const rows=Object.values(st).sort((a,b)=>SK.indexOf(a.s)-SK.indexOf(b.s));const flags=o=>{const a=o.ok/o.n,t=SUBJ[o.s].t*1000,f=[];if(o.n>=3&&a<0.6)f.push('<span class="flag f-weak">苦手</span>');if(o.n>=3&&a>=0.85)f.push('<span class="flag f-good">得意</span>');if(o.ms/o.n>t*1.5)f.push('<span class="flag f-slow">時間かかりすぎ</span>');if(o.n-o.ok>=2&&o.fastNg/(o.n-o.ok)>=0.5)f.push('<span class="flag f-rush">早とちり</span>');return f.join('')};
+ $('#unitTbl').innerHTML=`<thead><tr><th>教科</th><th>単元</th><th>問題数</th><th>正答率</th><th>平均時間</th><th>傾向</th></tr></thead><tbody>`+(rows.length?rows.map(o=>`<tr><td>${SUBJ[o.s].n}</td><td>${esc(o.u)}</td><td>${o.n}</td><td>${Math.round(o.ok/o.n*100)}%</td><td>${Math.round(o.ms/o.n/1000)}秒</td><td>${flags(o)}</td></tr>`).join(''):'<tr><td colspan="6">まだ記録がありません</td></tr>')+'</tbody>';
+ const ins=[];const weak=rows.filter(o=>o.n>=3&&o.ok/o.n<0.6),good=rows.filter(o=>o.n>=3&&o.ok/o.n>=0.85),slow=rows.filter(o=>o.ms/o.n>SUBJ[o.s].t*1500),rush=rows.reduce((a,o)=>a+o.fastNg,0),wr=rows.reduce((a,o)=>a+o.n-o.ok,0);
+ if(S.log.length<10)ins.push('まだデータが少ないよ。10問以上解くと傾向が見えてくるよ。');
+ if(good.length)ins.push('得意：'+good.map(o=>`${SUBJ[o.s].n}「${o.u}」`).join('、')+'。この単元は自信をもってOK！');
+ if(weak.length)ins.push('苦手：'+weak.map(o=>`${SUBJ[o.s].n}「${o.u}」`).join('、')+'。苦手克服問題で重点的に出すよ。');
+ if(slow.length)ins.push('時間がかかりすぎ：'+slow.map(o=>`「${o.u}」`).join('、')+'。解き方の手順を解説で確認して、テンポを上げよう。');
+ if(wr>=4&&rush/wr>=0.4)ins.push(`まちがいの${Math.round(rush/wr*100)}%が、とても短い時間での解答。問題文を最後まで読むクセをつけよう。`);
+ const ds=Object.entries(S.days).sort().slice(-7);if(ds.length>=3){const n=ds.map(d=>d[1].n);ins.push(`この7日間で ${ds.filter(d=>d[1].n>0).length}日 学習、合計${n.reduce((a,b)=>a+b,0)}問。`)}
+ const cnt=SK.map(k=>[k,bys[k].n]).sort((a,b)=>a[1]-b[1]);if(S.log.length>=20&&cnt[0][1]<cnt[4][1]*0.4)ins.push(`${SUBJ[cnt[0][0]].n}の問題数が少なめ。バランスよく学習しよう。`);
+ $('#insights').innerHTML=ins.map(t=>`<li>${t}</li>`).join('');
+ if(S.ai)showAI(S.ai)};
+const showAI=a=>{const o=$('#aiOut');o.innerHTML='';const add=(t,txt)=>{const h=document.createElement(t);h.textContent=txt;o.appendChild(h);return h};
+ if(a.comment)add('p',a.comment).style.fontWeight='700';
+ const sec=(tt,arr)=>{if(!arr||!arr.length)return;add('h3',tt).style.marginTop='10px';const ul=document.createElement('ul');arr.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});o.appendChild(ul)};
+ sec('得意なところ',a.good);sec('苦手・注意点',a.weak);if(a.habit){add('h3','解き方のクセ').style.marginTop='10px';add('p',a.habit)}sec('冬休みの作戦',a.plan);if(a.at)add('div','分析日時：'+new Date(a.at).toLocaleString('ja-JP')).className='mute'};
+const runAI=async()=>{const b=$('#bAI');if(S.log.length<10){toast('10問以上解いてから分析しよう！');return}
+ let sample=null;try{sample=window.claude?await claude.use('sample'):null}catch(e){}
+ if(!sample){toast('この環境ではAI分析を使えません。左の「見えてきた傾向」を参考にしてね。');return}
+ b.disabled=true;b.textContent='分析中…';
+ const st=Object.values(unitStat()).map(o=>({教科:SUBJ[o.s].n,単元:o.u,問題数:o.n,正答率:Math.round(o.ok/o.n*100),平均秒:Math.round(o.ms/o.n/1000),目安秒:SUBJ[o.s].t,速すぎる誤答:o.fastNg,遅い正答:o.slowOk}));
+ const days=Object.entries(S.days).slice(-10).map(([k,v])=>({日付:k,問題数:v.n,正解:v.ok,分:Math.round(v.ms/60000)}));
+ const prompt=`あなたは中学1年生（国学院大学久我山中学校・男子部一般クラス）の冬休み学習を支える、やさしく前向きな学習コーチです。以下の選択式問題の解答記録を分析してください。
+単元別記録: ${JSON.stringify(st)}
+日別記録: ${JSON.stringify(days)}
+強化希望科目: ${S.focus.map(k=>SUBJ[k].n).join('・')||'なし'}
+次のJSONだけを返してください（日本語、中学生にわかる言葉、否定的な言い方はしない）:
+{"comment":"全体への一言（60字以内）","good":["得意な単元と根拠",...最大3],"weak":["苦手な単元と根拠",...最大3],"habit":"時間のかけ方や早とちりなど解き方のクセ（80字以内）","plan":["明日からの具体的な作戦",...3つ],"focusUnits":["重点的に出すべき単元名（記録にある単元名そのまま）",...最大3]}`;
+ try{const r=await sample(prompt,{modelTier:'default'});const m=r.text.match(/\{[\s\S]*\}/);const a=JSON.parse(m[0]);a.at=Date.now();S.ai=a;save();showAI(a)}
+ catch(e){toast(e&&e.code==='rate_limited'?'少し時間をおいてからもう一度ためしてね。':'AI分析がうまくいきませんでした。もう一度ためしてね。')}
+ b.disabled=false;b.textContent='もう一度AIに分析してもらう'};
+
+/* ========== ゲーム ========== */
+const gamePts=()=>{const td=today();if(td.games<3){td.games++;addPts(5);return 5}return 0};
+let G1=null;
+const g1Idle=()=>{$('#g1').innerHTML=`<h3>計算ラッシュ（30秒）</h3><p class="mute">正負の数の計算を30秒で何問とけるか。学校の計算力テストの練習にも！</p><p>ベスト：<b>${S.games.calc}問</b></p><button class="big" id="g1s">スタート</button>`};
+const g1Q=()=>{const ops=['+','−','×'];const o=pick(ops);let a=rnd(-12,12),b=rnd(-9,9)||2;const ans=o==='+'?a+b:o==='−'?a-b:a*b;const cs=shuffle([...new Set([ans,ans+1,ans-1,-ans,ans+2])].slice(0,4));
+ G1.ans=ans;$('#g1').innerHTML=`<div class="qtop"><span>のこり <b id="g1t">${G1.left}</b>秒</span><span style="margin-left:auto">正解 <b>${G1.sc}</b></span></div><div class="gq">${a} ${o} (${b})</div><div class="gch">${cs.map(c=>`<button data-g1="${c}">${c}</button>`).join('')}</div>`};
+const g1Start=()=>{G1={left:30,sc:0};g1Q();G1.tm=setInterval(()=>{G1.left--;const t=$('#g1t');if(t)t.textContent=G1.left;if(G1.left<=0){clearInterval(G1.tm);const best=G1.sc>S.games.calc;if(best)S.games.calc=G1.sc;const p=gamePts();save();
+ $('#g1').innerHTML=`<h3>結果：${G1.sc}問正解</h3>${owl('h',80)}<p>${best?'自己ベスト更新！すごい！':'ナイスチャレンジ！'}${p?' +'+p+'pt':''}</p><button class="big" id="g1s">もう一回</button>`;renderHome()}},1000)};
+const WORDS=[['winter','冬'],['library','図書館'],['homework','宿題'],['December','12月'],['Wednesday','水曜日'],['beautiful','美しい'],['breakfast','朝食'],['teacher','先生'],['station','駅'],['country','国'],['answer','答える'],['question','質問'],['favorite','お気に入りの'],['family','家族'],['young','若い'],['always','いつも'],['usually','ふつうは'],['sometimes','ときどき'],['interesting','おもしろい'],['difficult','難しい'],['famous','有名な'],['different','ちがった'],['subject','教科'],['science','理科'],['history','歴史'],['dictionary','辞書'],['vacation','休暇'],['practice','練習する'],['understand','理解する'],['remember','覚えている']];
+let G2=null;
+const g2Idle=()=>{$('#g2').innerHTML=`<h3>英単語マッチ</h3><p class="mute">英語と日本語のペアを6組そろえよう。タイムを縮めよう！</p><p>ベスト：<b>${S.games.word?S.games.word+'秒':'―'}</b></p><button class="big" id="g2s">スタート</button>`};
+const g2Start=()=>{const ps=shuffle(WORDS).slice(0,6);G2={t0:performance.now(),sel:null,left:6,miss:0,cards:shuffle(ps.flatMap((p,i)=>[[p[0],i],[p[1],i]]))};
+ $('#g2').innerHTML=`<div class="qtop"><span>ペアをタップ</span><span style="margin-left:auto">ミス <b id="g2m">0</b></span></div><div class="wm" style="margin-top:10px">${G2.cards.map((c,i)=>`<button data-g2="${i}">${c[0]}</button>`).join('')}</div>`};
+const g2Tap=i=>{const b=document.querySelector(`[data-g2="${i}"]`);if(!G2||b.classList.contains('gone'))return;
+ if(G2.sel===null){G2.sel=i;b.classList.add('sel');return}if(G2.sel===i){b.classList.remove('sel');G2.sel=null;return}
+ const a=document.querySelector(`[data-g2="${G2.sel}"]`);if(G2.cards[i][1]===G2.cards[G2.sel][1]){a.classList.add('gone');b.classList.add('gone');G2.left--}else{G2.miss++;$('#g2m').textContent=G2.miss;a.classList.remove('sel')}
+ G2.sel=null;if(!G2.left){const sec=Math.round((performance.now()-G2.t0)/1000)+G2.miss*2;const best=!S.games.word||sec<S.games.word;if(best)S.games.word=sec;const p=gamePts();save();
+ $('#g2').innerHTML=`<h3>クリア！ ${sec}秒</h3><p class="mute">（ミス1回につき+2秒）</p>${owl('h',80)}<p>${best?'自己ベスト更新！':'いいリズム！'}${p?' +'+p+'pt':''}</p><button class="big" id="g2s">もう一回</button>`;G2=null;renderHome()}};
+
+/* ========== 学習・設定 ========== */
+const renderStudy=(sel)=>{$('#subjBtns').innerHTML=SK.map(k=>`<button data-sj="${k}" style="background:${SUBJ[k].c}"><span>${UNITS[k].length}単元</span>${SUBJ[k].n}<span>10問チャレンジ</span></button>`).join('');
+ const k=sel||'math';$('#unitTitle').textContent=SUBJ[k].n+'の単元（押すと6問）';$('#unitBtns').innerHTML=UNITS[k].map(u=>`<button data-un="${k}|${esc(u)}">${esc(u)}</button>`).join('')};
+const renderSet=()=>{$('#focusChk').innerHTML=SK.map(k=>`<label><input type="checkbox" data-fc="${k}" ${S.focus.includes(k)?'checked':''}> ${SUBJ[k].n}</label>`).join('');
+ $('#boost').value=S.boost;$('#boostV').textContent='×'+S.boost;$('#nick').value=S.nick;$('#goal').value=S.goal;$('#classN').value=S.classN};
+
+/* ========== 画面切替・共通 ========== */
+const show=v=>{['home','study','quiz','ana','game','set'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ if(v!=='quiz'&&QZ){clearInterval(QZ.tick)}
+ if(v==='home')renderHome();if(v==='study')renderStudy();if(v==='ana')renderAna();if(v==='game'){if(!G1||G1.left<=0)g1Idle();if(!G2)g2Idle()}if(v==='set')renderSet();window.scrollTo(0,0)};
+const modal=h=>{$('#modalIn').innerHTML=h;$('#modal').classList.remove('hide');const c=$('#mClose');if(c)c.focus()};
+const toast=t=>modal(`${owl('n',90)}<p>${esc(t)}</p><button class="big" id="mClose">OK</button>`);
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const id=t.id;
+ if(t.dataset.v){show(t.dataset.v);return}
+ if(id==='mClose'||id==='mNo'){$('#modal').classList.add('hide');return}
+ if(id==='bDaily'||id==='bAgain')return start('daily',null,'今日の10問');
+ if(id==='bWeak'||id==='bWeak2')return start('weak',null,'苦手克服');
+ if(id==='bReview')return start('review',null,'まちがい直し');
+ if(id==='bHome')return show('home');if(id==='bToGame')return show('game');
+ if(id==='bNext')return next();
+ if(t.dataset.i!==undefined&&QZ)return answer(+t.dataset.i);
+ if(t.dataset.sj){renderStudy(t.dataset.sj);return start('subj',t.dataset.sj,SUBJ[t.dataset.sj].n+' 10問')}
+ if(t.dataset.un){const [s,u]=t.dataset.un.split('|');return start('unit',[s,u],u)}
+ if(id==='bAI')return runAI();
+ if(id==='g1s')return g1Start();if(t.dataset.g1!==undefined&&G1&&G1.left>0){if(+t.dataset.g1===G1.ans)G1.sc++;g1Q();return}
+ if(id==='g2s')return g2Start();if(t.dataset.g2!==undefined)return g2Tap(+t.dataset.g2);
+ if(id==='bReset'){modal(`<h3>記録をすべて消しますか？</h3><p>ポイント・連続記録・学習記録がすべて消え、元に戻せません。</p><div class="go"><button class="sub" id="mNo">やめる</button><button class="big" id="mYes" style="background:var(--ng);box-shadow:none">消す</button></div>`);return}
+ if(id==='mYes'){S=blank();started=false;save();$('#modal').classList.add('hide');startDay();show('home');return}
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.fc){S.focus=[...document.querySelectorAll('[data-fc]:checked')].map(x=>x.dataset.fc);save()}
+ if(t.id==='goal'){S.goal=+t.value;save()}
+ if(t.id==='classN'){S.classN=Math.max(20,Math.min(400,+t.value||160));save()}
+ if(t.id==='nick'){S.nick=t.value.trim().slice(0,10);save()}});
+document.addEventListener('input',e=>{if(e.target.id==='boost'){S.boost=+e.target.value;$('#boostV').textContent='×'+S.boost;save()}});
+document.addEventListener('keydown',e=>{if($('#v-quiz').classList.contains('hide')||!QZ)return;const k='1234'.indexOf(e.key);if(k>=0&&!QZ.ans&&k<QZ.order.length)answer(k);else if(e.key==='Enter'&&QZ.ans&&$('#bNext')){e.preventDefault();next()}});
+
+/* ========== 起動：アカウント保存を読んでから今日のボーナス ========== */
+renderHome();
+const fallback=setTimeout(startDay,7000);
+(async()=>{try{if(!window.claude)throw 0;const d=await claude.use('db'),u=await claude.use('user');if(!d||!u)throw 0;const id=await u.id();if(!id)throw 0;
+ db=d;dref=db.doc('data/users/'+id+'/state');const snap=await dref.get();
+ if(snap.exists){const r=snap.data();if(r&&r.json&&r.savedAt>S.savedAt){S=Object.assign(blank(),JSON.parse(r.json));try{localStorage.setItem(LK,r.json)}catch(e){}if(S.last!==dkey())started=false}}
+ dbOK=true;if(started)save();}catch(e){}
+ clearTimeout(fallback);startDay();if(!$('#v-home').classList.contains('hide'))renderHome()})();
+}
+</script>
+</body>
+</html>
