@@ -1,0 +1,17 @@
+{
+  "name": "冬休み5教科チャレンジ",
+  "short_name": "冬休みチャレンジ",
+  "description": "中学1年生向け、5教科の冬休み学習アプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071338",
+  "theme_color": "#0b1b4d",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
